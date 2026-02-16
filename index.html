@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ultimate Study App</title>
+  <style>
+    body { margin:0; font-family: Arial, sans-serif; background:#f3f4f6; }
+    header { background:#16a34a; color:white; padding:15px; text-align:center; font-size:20px; }
+    .container { padding:15px; margin-bottom:70px; }
+    .card { background:white; padding:15px; margin-bottom:15px; border-radius:10px; box-shadow:0 4px 8px rgba(0,0,0,0.1); }
+    button { background:#16a34a; color:white; border:none; padding:8px 12px; border-radius:6px; cursor:pointer; margin-top:8px; }
+    button:hover { background:#15803d; }
+    input { width:100%; padding:8px; margin:5px 0; border-radius:5px; border:1px solid #ccc; }
+    nav { position:fixed; bottom:0; width:100%; background:#111827; display:flex; justify-content:space-around; padding:10px 0; }
+    nav button { background:none; color:white; }
+    #content > div { display:none; }
+    #login { display:block; }
+    progress { width:100%; height:20px; }
+  </style>
+</head>
+<body>
+
+<header>📚 Ultimate Study App</header>
+
+<div class="container" id="content">
+
+  <div id="login">
+    <div class="card">
+      <h3>Student Login</h3>
+      <input type="text" id="username" placeholder="Enter your name" />
+      <button onclick="login()">Login</button>
+      <p id="welcome"></p>
+    </div>
+  </div>
+
+  <div id="home">
+    <div class="card">
+      <h3>Dashboard</h3>
+      <p>Study Progress</p>
+      <progress id="progress" value="0" max="100"></progress>
+      <p id="progressText">0% Completed</p>
+    </div>
+  </div>
+
+  <div id="notes">
+    <div class="card">
+      <h3>📖 Notes (Download)</h3>
+      <p>Maths – Quadratic Equations</p>
+      <a download href="data:text/plain,Quadratic Equations Notes">📄 Download PDF</a><br><br>
+      <p>Physics – Laws of Motion</p>
+      <a download href="data:text/plain,Laws of Motion Notes">📄 Download PDF</a>
+    </div>
+  </div>
+
+  <div id="videos">
+    <div class="card">
+      <h3>🎥 Video Lectures</h3>
+      <p>▶ Maths Lecture</p>
+      <p>▶ Physics Lecture</p>
+      <p>▶ Chemistry Lecture</p>
+    </div>
+  </div>
+
+  <div id="test">
+    <div class="card">
+      <h3>📝 Online Test</h3>
+      <p>1. x² − 4 = 0</p>
+      <input type="radio" name="q1" value="2"> ±2<br>
+      <input type="radio" name="q1" value="0"> 0<br>
+
+      <p>2. SI unit of Force?</p>
+      <input type="radio" name="q2" value="Newton"> Newton<br>
+      <input type="radio" name="q2" value="Joule"> Joule<br>
+
+      <button onclick="submitTest()">Submit Test</button>
+      <p id="result"></p>
+    </div>
+  </div>
+
+</div>
+
+<nav>
+  <button onclick="show('home')">Home</button>
+  <button onclick="show('notes')">Notes</button>
+  <button onclick="show('videos')">Videos</button>
+  <button onclick="show('test')">Test</button>
+</nav>
+
+<script>
+  let progressVal = 0;
+
+  function show(id) {
+    document.querySelectorAll('#content > div').forEach(d => d.style.display='none');
+    document.getElementById(id).style.display='block';
+  }
+
+  function login() {
+    const name = document.getElementById('username').value;
+    if(name) {
+      document.getElementById('welcome').innerText = 'Welcome ' + name;
+      show('home');
+    }
+  }
+
+  function submitTest() {
+    let score = 0;
+    const q1 = document.querySelector('input[name="q1"]:checked');
+    const q2 = document.querySelector('input[name="q2"]:checked');
+    if(q1 && q1.value==='2') score++;
+    if(q2 && q2.value==='Newton') score++;
+
+    progressVal = score * 50;
+    document.getElementById('progress').value = progressVal;
+    document.getElementById('progressText').innerText = progressVal + '% Completed';
+    document.getElementById('result').innerText = 'Score: ' + score + '/2';
+  }
+</script>
+
+</body>
+</html>
